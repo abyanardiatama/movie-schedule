@@ -16,6 +16,10 @@
   .filters { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
   .filters .wide { grid-column: 1 / -1; }
   select, input { width:100%; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; }
+  .timerow { display:flex; gap:8px; }
+  .timerow label { flex:1; display:flex; align-items:center; gap:6px; color:var(--muted); font-size:13px; }
+  .timerow[hidden] { display:none; }
+  .note { background:#2a2414; color:#e9d9a6; border:1px solid #4a3f1c; border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:12px; }
   .modes { display:flex; gap:6px; margin-top:8px; align-items:center; flex-wrap:wrap; }
   .modes button { background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; }
   .modes button.on { color:#111; background:var(--accent); border-color:var(--accent); }
@@ -52,6 +56,19 @@
     <select id="chain" aria-label="Jaringan"><option value="">Semua jaringan</option></select>
     <select id="kind" aria-label="Format"><option value="">Semua format</option></select>
     <select id="cinema" aria-label="Bioskop"><option value="">Semua bioskop</option></select>
+    <select id="date" aria-label="Tanggal"></select>
+    <select id="time" aria-label="Jam">
+      <option value="">Semua jam</option>
+      <option value="pagi">Pagi (sebelum 12.00)</option>
+      <option value="siang">Siang (12.00–15.00)</option>
+      <option value="sore">Sore (15.00–18.00)</option>
+      <option value="malam">Malam (18.00 ke atas)</option>
+      <option value="custom">Atur sendiri…</option>
+    </select>
+    <div id="customTime" class="wide timerow" hidden>
+      <label>Dari <input id="tFrom" type="time" value="18:00"></label>
+      <label>Sampai <input id="tTo" type="time" value="23:59"></label>
+    </div>
     <input id="q" class="wide" type="search" placeholder="Cari film…">
   </div>
   <div class="modes">

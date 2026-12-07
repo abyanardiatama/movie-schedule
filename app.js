@@ -21,6 +21,45 @@ function kindOf(format) {
 }
 
 let index = null, city = null, presale = null, mode = 'cinema', limit = 30, presaleDate = {};
+
+// ---- Date & time filters ----
+const TIME_PRESETS = { pagi: [0, 719], siang: [720, 899], sore: [900, 1079], malam: [1080, 1439] };
+function timeRange() {
+  const v = $('time').value;
+  if (!v) return null;
+  if (v === 'custom') {
+    const from = $('tFrom').value ? toMin($('tFrom').value) : 0;
+    const to = $('tTo').value ? toMin($('tTo').value) : 1439;
+    return [from, to];
+  }
+  return TIME_PRESETS[v];
+}
+// Handles ranges that cross midnight, e.g. 22:00–01:00.
+const inRange = (t, r) => !r || (r[0] <= r[1] ? toMin(t) >= r[0] && toMin(t) <= r[1] : toMin(t) >= r[0] || toMin(t) <= r[1]);
+const selDate = () => $('date').value; // '' = today
+const viewingToday = () => !selDate() && city.isToday;
+function dateLabel(iso) {
+  return new Date(iso + 'T12:00:00+07:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' });
+}
+
+// Cinemas with their movies for the selected date. Future dates only have pre-sale movies.
+function dayCinemas() {
+  const date = selDate();
+  if (!date) return city.cinemas;
+  const byId = new Map();
+  for (const f of presale?.films || []) {
+    const day = f.dates.find(d => d.date === date);
+    if (!day) continue;
+    for (const c of day.cinemas) {
+      if (!byId.has(c.id)) {
+        const base = city.cinemas.find(x => x.id === c.id) || {};
+        byId.set(c.id, { id: c.id, name: c.name, chain: c.chain, address: base.address, tags: base.tags || [], movies: [] });
+      }
+      byId.get(c.id).movies.push({ title: f.title, info: f.info, rating: null, url: f.url, shows: c.shows });
+    }
+  }
+  return [...byId.values()];
+}
 const matchesKind = (s, kind) => !kind || s.kind === kind || featuresOf(s.format).includes(kind);
 
 function nowMinutes() {
@@ -41,16 +80,17 @@ function fillSelect(sel, values, allLabel) {
 function rows() {
   const chain = $('chain').value, kind = $('kind').value, cin = $('cinema').value;
   const q = $('q').value.trim().toLowerCase();
-  const hidePast = $('hidePast').checked && city.isToday;
+  const hidePast = $('hidePast').checked && viewingToday();
   const now = nowMinutes();
+  const range = timeRange();
   const out = [];
-  for (const c of city.cinemas) {
+  for (const c of dayCinemas()) {
     if (chain && c.chain !== chain) continue;
     if (cin && c.id !== cin) continue;
     for (const m of c.movies || []) {
       if (q && !m.title.toLowerCase().includes(q)) continue;
       const shows = m.shows
-        .map(s => ({ ...s, kind: kindOf(s.format), times: hidePast ? s.times.filter(t => toMin(t) >= now - 5) : s.times }))
+        .map(s => ({ ...s, kind: kindOf(s.format), times: s.times.filter(t => inRange(t, range) && (!hidePast || toMin(t) >= now - 5)) }))
         .filter(s => matchesKind(s, kind) && s.times.length);
       if (shows.length) out.push({ cinema: c, movie: m, shows });
     }
@@ -64,7 +104,7 @@ function showBlock(parent, s, now) {
   featuresOf(s.format).forEach(f => name.append(el('span', 'badge', f)));
   head.append(name, el('span', null, s.price || ''));
   const times = el('div', 'times');
-  s.times.forEach(t => times.append(el('span', 't' + (now != null && city.isToday && toMin(t) < now ? ' past' : ''), t)));
+  s.times.forEach(t => times.append(el('span', 't' + (now != null && viewingToday() && toMin(t) < now ? ' past' : ''), t)));
   parent.append(head, times);
 }
 
@@ -82,7 +122,7 @@ function renderPresale(list) {
   for (const f of films) {
     const card = el('section', 'card');
     card.append(el('h2', null, f.title), el('div', 'sub', [f.info, 'Pre-sale ' + f.dates.length + ' tanggal'].filter(Boolean).join(' · ')));
-    const sel = f.dates.find(d => d.date === presaleDate[f.url]) || f.dates[0];
+    const sel = f.dates.find(d => d.date === presaleDate[f.url]) || f.dates.find(d => d.date === selDate()) || f.dates[0];
     const chips = el('div', 'dates');
     f.dates.forEach(d => {
       const b = el('button', d === sel ? 'on' : '', d.label.replace(/ \d{4}$/, ''));
@@ -93,7 +133,9 @@ function renderPresale(list) {
     let shown = 0;
     for (const c of sel.cinemas) {
       if ((chain && c.chain !== chain) || (cin && c.id !== cin)) continue;
-      const shows = c.shows.map(s => ({ ...s, kind: kindOf(s.format) })).filter(s => matchesKind(s, kind));
+      const range = timeRange();
+      const shows = c.shows.map(s => ({ ...s, kind: kindOf(s.format), times: s.times.filter(t => inRange(t, range)) }))
+        .filter(s => matchesKind(s, kind) && s.times.length);
       if (!shows.length) continue;
       const row = el('div', 'row');
       const tags = city.cinemas.find(x => x.id === c.id)?.tags || [];
@@ -111,8 +153,10 @@ function renderPresale(list) {
 function render() {
   const list = $('list');
   list.replaceChildren();
+  $('hidePast').parentElement.style.visibility = mode === 'presale' || selDate() ? 'hidden' : '';
   if (mode === 'presale') return renderPresale(list);
-  const now = nowMinutes();
+  if (selDate()) list.append(el('div', 'note', `Jadwal ${dateLabel(selDate())}: baru film pre-sale yang tersedia. Film lain muncul di hari tayangnya.`));
+  const now = viewingToday() ? nowMinutes() : null;
   const data = rows();
   const groups = new Map();
   for (const r of data) {
@@ -148,7 +192,7 @@ function render() {
     }
     list.append(card);
   }
-  if (!entries.length) list.append(el('div', 'empty', 'Tidak ada jadwal yang cocok.'));
+  if (!entries.length) list.append(el('div', 'empty', timeRange() ? 'Tidak ada jadwal di jam ini.' : 'Tidak ada jadwal yang cocok.'));
   if (entries.length > limit) {
     const more = el('button', 'more', `Tampilkan lebih banyak (${entries.length - limit} lagi)`);
     more.onclick = () => { limit += 30; render(); };
@@ -170,6 +214,11 @@ async function loadCity(slug) {
   const upd = new Date(city.updatedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
   const date = city.cinemas.find(c => c.date)?.date || '';
   $('meta').textContent = `${date || 'Jadwal'} · diperbarui ${upd} WIB${city.isToday ? '' : ' · data bukan hari ini'}`;
+  const dateSel = $('date'), keepDate = dateSel.value;
+  dateSel.replaceChildren(new Option(`Hari ini · ${dateLabel(todayJkt())}`, ''));
+  [...new Set((presale?.films || []).flatMap(f => f.dates.map(d => d.date)))].filter(d => d > todayJkt()).sort()
+    .forEach(d => dateSel.add(new Option(`${dateLabel(d)} · pre-sale`, d)));
+  dateSel.value = [...dateSel.options].some(o => o.value === keepDate) ? keepDate : '';
   fillSelect($('chain'), city.cinemas.map(c => c.chain), 'Semua jaringan');
   const allShows = [...city.cinemas.flatMap(c => (c.movies || []).flatMap(m => m.shows)),
     ...(presale?.films || []).flatMap(f => f.dates.flatMap(d => d.cinemas.flatMap(c => c.shows)))];
@@ -186,7 +235,6 @@ function setMode(m) {
   $('m-cinema').classList.toggle('on', m === 'cinema');
   $('m-movie').classList.toggle('on', m === 'movie');
   $('m-presale').classList.toggle('on', m === 'presale');
-  $('hidePast').parentElement.style.visibility = m === 'presale' ? 'hidden' : '';
   render();
 }
 
@@ -199,7 +247,9 @@ fetch('data/index.json', { cache: 'no-store' })
     const saved = store.get('city');
     sel.value = d.cities.some(c => c.slug === saved) ? saved : (d.cities.find(c => c.slug === 'jakarta') || d.cities[0]).slug;
     sel.onchange = () => loadCity(sel.value);
-    ['chain', 'kind', 'cinema', 'q', 'hidePast'].forEach(id => $(id).addEventListener('input', () => { limit = 30; render(); }));
+    $('time').addEventListener('input', () => { $('customTime').hidden = $('time').value !== 'custom'; });
+    $('date').addEventListener('input', () => { presaleDate = {}; });
+    ['chain', 'kind', 'cinema', 'q', 'hidePast', 'date', 'time', 'tFrom', 'tTo'].forEach(id => $(id).addEventListener('input', () => { limit = 30; render(); }));
     $('m-cinema').onclick = () => setMode('cinema');
     $('m-movie').onclick = () => setMode('movie');
     $('m-presale').onclick = () => setMode('presale');
