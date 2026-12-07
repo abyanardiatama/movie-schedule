@@ -54,3 +54,5 @@ python3 -m http.server          # then open http://localhost:8000
 - The data is only as good as jadwalnonton's daily update. Always check the cinema's own app before buying a ticket.
 - jadwalnonton's robots.txt allows crawlers. The scraper still keeps the load low: 2 requests at a time with a pause after each, once a day. Keep it for personal use.
 - If a run starts returning empty schedules, the site's layout probably changed. Look at a cinema page and update the selectors in `parseCinema()`.
+
+
