@@ -42,6 +42,13 @@ npm run scrape                  # all cities (~10 min)
 python3 -m http.server          # then open http://localhost:8000
 ```
 
+## Security
+
+- GitHub Actions are pinned to exact commit IDs. Dependabot (`.github/dependabot.yml`) opens a pull request when npm packages or Actions get updates.
+- The scraper only connects to `https://jadwalnonton.com`, checks every redirect, accepts only HTML, and refuses pages over 3 MB.
+- `index.html` has a Content Security Policy: it can only load its own script (`app.js`) and data files. All scraped text is shown as plain text, never as HTML.
+- No secrets are stored in the repo. The workflow uses only the built-in `GITHUB_TOKEN`.
+
 ## Notes
 
 - The data is only as good as jadwalnonton's daily update. Always check the cinema's own app before buying a ticket.

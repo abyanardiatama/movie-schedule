@@ -13,11 +13,13 @@ async function listComingSoon(get) {
     const a = $(el).find('h2 a').first();
     const url = a.attr('href');
     if (!url || films.some((f) => f.url === url)) return;
+    const slug = url.replace(/\/$/, '').split('/').pop();
+    if (!/^[a-z0-9-]{1,100}$/.test(slug)) return; // only plain slugs (used in a RegExp and URLs)
     const info = $(el).find('span.moket').not('.pat').map((__, s) => clean($(s).text())).get();
     films.push({
       title: clean(a.text()),
       url,
-      slug: url.replace(/\/$/, '').split('/').pop(),
+      slug,
       poster: $(el).find('img.poster').attr('src') || null,
       info: info.slice(0, 2).join(' · ') || null, // genre · duration
     });
@@ -26,7 +28,7 @@ async function listComingSoon(get) {
 }
 
 function citiesOnSale($, film) {
-  const re = new RegExp(`/film/\\d{4}/${film.slug}/di-([a-z0-9-]+)/$`);
+  const re = new RegExp(`/film/\\d{4}/${film.slug}/di-([a-z0-9-]{1,60})/$`);
   const set = new Set();
   $('a[href]').each((_, a) => {
     const m = ($(a).attr('href') || '').match(re);

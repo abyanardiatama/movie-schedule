@@ -14,14 +14,51 @@ const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
 let requestCount = 0;
 
+const ALLOWED_HOST = new URL(BASE).hostname;
+const MAX_BYTES = 3 * 1024 * 1024; // a normal page is ~150 KB
+const MAX_REDIRECTS = 3;
+
+// Only ever talk to jadwalnonton.com, over HTTPS, and refuse oversized pages.
+function checkUrl(url) {
+  const u = new URL(url, BASE);
+  if (u.protocol !== 'https:' || (u.hostname !== ALLOWED_HOST && u.hostname !== `www.${ALLOWED_HOST}`)) {
+    throw Object.assign(new Error(`Blocked URL outside ${ALLOWED_HOST}: ${u.href}`), { fatal: true });
+  }
+  return u.href;
+}
+
+async function fetchOnce(url) {
+  let target = checkUrl(url);
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    requestCount++;
+    const res = await fetch(target, {
+      headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'id-ID,id;q=0.9' },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      target = checkUrl(new URL(res.headers.get('location'), target).href);
+      continue;
+    }
+    if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
+    if (!(res.headers.get('content-type') || '').includes('text/html')) {
+      throw Object.assign(new Error('Unexpected content type'), { fatal: true });
+    }
+    if (Number(res.headers.get('content-length') || 0) > MAX_BYTES) {
+      throw Object.assign(new Error('Page too large'), { fatal: true });
+    }
+    const html = await res.text();
+    if (html.length > MAX_BYTES) throw Object.assign(new Error('Page too large'), { fatal: true });
+    return html;
+  }
+  throw Object.assign(new Error('Too many redirects'), { fatal: true });
+}
+
 async function get(url) {
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     try {
-      requestCount++;
-      const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'id-ID,id;q=0.9' } });
-      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
-      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
-      const html = await res.text();
+      const html = await fetchOnce(url);
       await sleep(DELAY_MS);
       return cheerio.load(html);
     } catch (err) {
@@ -49,7 +86,7 @@ async function listCities() {
   const $ = await get(`${BASE}/bioskop/`);
   const cities = new Map();
   $('a[href]').each((_, a) => {
-    const m = $(a).attr('href').match(/\/bioskop\/di-([a-z0-9-]+)\/$/);
+    const m = ($(a).attr('href') || '').match(/\/bioskop\/di-([a-z0-9-]{1,60})\/$/);
     if (m && !cities.has(m[1])) cities.set(m[1], clean($(a).text()) || m[1]);
   });
   return [...cities].map(([slug, name]) => ({ slug, name: titleCase(name || slug) }));
