@@ -2,11 +2,13 @@ import * as cheerio from 'cheerio';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE, CITIES, CONCURRENCY, DELAY_MS, RETRIES, USER_AGENT, CHAINS } from './config.js';
+import { BASE, CITIES, CONCURRENCY, DELAY_MS, RETRIES, USER_AGENT, CHAINS, PRESALE } from './config.js';
+import { scrapePresale } from './presale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const CITY_DIR = path.join(DATA_DIR, 'cities');
+const PRESALE_DIR = path.join(DATA_DIR, 'presale');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
@@ -177,6 +179,24 @@ async function main() {
     index.push({ slug: city.slug, name: city.name, cinemas: results.length, withShows, errors, updatedAt });
     console.log(`${city.name}: ${results.length} cinemas, ${withShows} with schedules${errors ? `, ${errors} errors` : ''}`);
   }
+
+  // Pre-sale: coming-soon movies that already sell tickets for future dates.
+  const presaleCount = {};
+  if (PRESALE) {
+    await fs.mkdir(PRESALE_DIR, { recursive: true });
+    const byCity = await scrapePresale(get, filter);
+    const scraped = new Set(index.map((c) => c.slug));
+    for (const f of await fs.readdir(PRESALE_DIR)) {
+      const slug = f.replace(/\.json$/, '');
+      if (scraped.has(slug) && !byCity[slug]) await fs.rm(path.join(PRESALE_DIR, f)); // sale over or film released
+    }
+    for (const [slug, films] of Object.entries(byCity)) {
+      if (!scraped.has(slug)) continue;
+      await fs.writeFile(path.join(PRESALE_DIR, `${slug}.json`), JSON.stringify({ slug, updatedAt: new Date().toISOString(), films }));
+      presaleCount[slug] = films.length;
+    }
+  }
+  index.forEach((c) => (c.presale = presaleCount[c.slug] || 0));
 
   // Keep entries for cities not scraped this run (e.g. when CITIES is set).
   let previous = [];

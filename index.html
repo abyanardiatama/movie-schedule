@@ -23,6 +23,10 @@
   .card h2 { margin:0; font-size:16px; }
   .sub { color:var(--muted); font-size:12px; margin:3px 0 6px; }
   .tags { display:flex; gap:5px; flex-wrap:wrap; margin:4px 0 6px; }
+  .dates { display:flex; gap:6px; overflow-x:auto; padding:6px 0 4px; }
+  .dates button { flex:none; background:var(--bg); color:var(--muted); border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:12px; }
+  .dates button.on { color:#111; background:var(--accent); border-color:var(--accent); }
+  .badge { background:#3d2b55; color:#dcc3ff; font-size:10px; padding:1px 6px; border-radius:999px; margin-left:4px; text-transform:none; letter-spacing:0; }
   .tag { background:var(--tag); color:#bcd0f5; font-size:11px; padding:2px 8px; border-radius:999px; }
   .row { border-top:1px solid var(--line); padding:10px 0 4px; }
   .row h3 { margin:0; font-size:15px; }
@@ -51,7 +55,8 @@
   <div class="modes">
     <button id="m-cinema" class="on">Per bioskop</button>
     <button id="m-movie">Per film</button>
-    <label><input type="checkbox" id="hidePast" checked style="width:auto"> Sembunyikan jam lewat</label>
+    <button id="m-presale">Pre-sale</button>
+    <label id="hidePastLabel"><input type="checkbox" id="hidePast" checked style="width:auto"> Sembunyikan jam lewat</label>
   </div>
 </header>
 <main id="list"></main>
@@ -62,9 +67,15 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
+// Extra features some cinemas put inside the format label.
+const FEATURES = [['Infinity Vision', /INFINITY VISION/], ['Dolby Atmos', /ATMOS/], ['HFR', /,\s*HF\b/]];
+const featuresOf = (format) => FEATURES.filter(([, re]) => re.test(format.toUpperCase())).map(([n]) => n);
+// "Infinity Vision, VIP 2D,Atmos," -> "VIP 2D"
+const formatName = (format) => format.replace(/INFINITY VISION\s*,?/i, '').split(',').map(x => x.trim()).filter(x => x && !/^(ATMOS|HF)$/i.test(x)).join(', ') || format;
+
 // Group the many raw format names into a few filterable kinds.
 function kindOf(format) {
-  const f = format.toUpperCase();
+  const f = formatName(format).toUpperCase();
   if (f.includes('IMAX')) return 'IMAX';
   if (f.includes('4DX')) return '4DX';
   if (f.includes('SCREENX')) return 'ScreenX';
@@ -74,7 +85,8 @@ function kindOf(format) {
   return 'Reguler';
 }
 
-let index = null, city = null, mode = 'cinema', limit = 30;
+let index = null, city = null, presale = null, mode = 'cinema', limit = 30, presaleDate = {};
+const matchesKind = (s, kind) => !kind || s.kind === kind || featuresOf(s.format).includes(kind);
 
 function nowMinutes() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
@@ -104,7 +116,7 @@ function rows() {
       if (q && !m.title.toLowerCase().includes(q)) continue;
       const shows = m.shows
         .map(s => ({ ...s, kind: kindOf(s.format), times: hidePast ? s.times.filter(t => toMin(t) >= now - 5) : s.times }))
-        .filter(s => (!kind || s.kind === kind) && s.times.length);
+        .filter(s => matchesKind(s, kind) && s.times.length);
       if (shows.length) out.push({ cinema: c, movie: m, shows });
     }
   }
@@ -113,9 +125,11 @@ function rows() {
 
 function showBlock(parent, s, now) {
   const head = el('div', 'fmt');
-  head.append(el('span', null, s.format), el('span', null, s.price || ''));
+  const name = el('span', null, formatName(s.format));
+  featuresOf(s.format).forEach(f => name.append(el('span', 'badge', f)));
+  head.append(name, el('span', null, s.price || ''));
   const times = el('div', 'times');
-  s.times.forEach(t => times.append(el('span', 't' + (city.isToday && toMin(t) < now ? ' past' : ''), t)));
+  s.times.forEach(t => times.append(el('span', 't' + (now != null && city.isToday && toMin(t) < now ? ' past' : ''), t)));
   parent.append(head, times);
 }
 
@@ -125,9 +139,44 @@ function tagList(c) {
   return box;
 }
 
+function renderPresale(list) {
+  const chain = $('chain').value, kind = $('kind').value, cin = $('cinema').value;
+  const q = $('q').value.trim().toLowerCase();
+  const films = (presale?.films || []).filter(f => !q || f.title.toLowerCase().includes(q));
+  if (!films.length) { list.append(el('div', 'empty', 'Belum ada film pre-sale di kota ini.')); return; }
+  for (const f of films) {
+    const card = el('section', 'card');
+    card.append(el('h2', null, f.title), el('div', 'sub', [f.info, 'Pre-sale ' + f.dates.length + ' tanggal'].filter(Boolean).join(' · ')));
+    const sel = f.dates.find(d => d.date === presaleDate[f.url]) || f.dates[0];
+    const chips = el('div', 'dates');
+    f.dates.forEach(d => {
+      const b = el('button', d === sel ? 'on' : '', d.label.replace(/ \d{4}$/, ''));
+      b.onclick = () => { presaleDate[f.url] = d.date; render(); };
+      chips.append(b);
+    });
+    card.append(chips);
+    let shown = 0;
+    for (const c of sel.cinemas) {
+      if ((chain && c.chain !== chain) || (cin && c.id !== cin)) continue;
+      const shows = c.shows.map(s => ({ ...s, kind: kindOf(s.format) })).filter(s => matchesKind(s, kind));
+      if (!shows.length) continue;
+      const row = el('div', 'row');
+      const tags = city.cinemas.find(x => x.id === c.id)?.tags || [];
+      row.append(el('h3', null, c.name), el('div', 'sub', c.chain));
+      if (tags.length) row.append(tagList({ tags }));
+      shows.forEach(s => showBlock(row, s, null));
+      card.append(row);
+      shown++;
+    }
+    if (!shown) card.append(el('div', 'empty', 'Tidak ada jadwal yang cocok di tanggal ini.'));
+    list.append(card);
+  }
+}
+
 function render() {
   const list = $('list');
   list.replaceChildren();
+  if (mode === 'presale') return renderPresale(list);
   const now = nowMinutes();
   const data = rows();
   const groups = new Map();
@@ -176,13 +225,20 @@ async function loadCity(slug) {
   $('meta').textContent = 'Memuat…';
   const res = await fetch(`data/cities/${slug}.json`, { cache: 'no-store' });
   city = await res.json();
+  presale = null;
+  if (index.cities.find(c => c.slug === slug)?.presale) {
+    try { const r = await fetch(`data/presale/${slug}.json`, { cache: 'no-store' }); if (r.ok) presale = await r.json(); } catch {}
+  }
+  $('m-presale').textContent = presale ? `Pre-sale (${presale.films.length})` : 'Pre-sale';
   city.isToday = city.updatedAt && new Date(city.updatedAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }) === todayJkt();
   store.set('city', slug);
   const upd = new Date(city.updatedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
   const date = city.cinemas.find(c => c.date)?.date || '';
   $('meta').textContent = `${date || 'Jadwal'} · diperbarui ${upd} WIB${city.isToday ? '' : ' · data bukan hari ini'}`;
   fillSelect($('chain'), city.cinemas.map(c => c.chain), 'Semua jaringan');
-  fillSelect($('kind'), city.cinemas.flatMap(c => (c.movies || []).flatMap(m => m.shows.map(s => kindOf(s.format)))), 'Semua format');
+  const allShows = [...city.cinemas.flatMap(c => (c.movies || []).flatMap(m => m.shows)),
+    ...(presale?.films || []).flatMap(f => f.dates.flatMap(d => d.cinemas.flatMap(c => c.shows)))];
+  fillSelect($('kind'), allShows.flatMap(s => [kindOf(s.format), ...featuresOf(s.format)]), 'Semua format');
   const cinSel = $('cinema');
   cinSel.replaceChildren(new Option('Semua bioskop', ''));
   [...city.cinemas].sort((a, b) => a.name.localeCompare(b.name)).forEach(c => cinSel.add(new Option(c.name, c.id)));
@@ -194,6 +250,8 @@ function setMode(m) {
   mode = m; limit = 30;
   $('m-cinema').classList.toggle('on', m === 'cinema');
   $('m-movie').classList.toggle('on', m === 'movie');
+  $('m-presale').classList.toggle('on', m === 'presale');
+  $('hidePast').parentElement.style.visibility = m === 'presale' ? 'hidden' : '';
   render();
 }
 
@@ -209,6 +267,7 @@ fetch('data/index.json', { cache: 'no-store' })
     ['chain', 'kind', 'cinema', 'q', 'hidePast'].forEach(id => $(id).addEventListener('input', () => { limit = 30; render(); }));
     $('m-cinema').onclick = () => setMode('cinema');
     $('m-movie').onclick = () => setMode('movie');
+    $('m-presale').onclick = () => setMode('presale');
     return loadCity(sel.value);
   })
   .catch(() => { $('meta').textContent = 'Belum ada data. Jalankan workflow "Scrape cinema schedules" dulu.'; });

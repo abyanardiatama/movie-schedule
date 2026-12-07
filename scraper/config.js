@@ -12,6 +12,11 @@ export const CONCURRENCY = 2;
 export const DELAY_MS = 800;
 export const RETRIES = 2;
 
+// Also collect pre-sale schedules for Coming Soon movies (adds a few hundred requests).
+export const PRESALE = true;
+// Only the first N sale dates per movie per city (opening week is what matters most).
+export const PRESALE_MAX_DATES = 7;
+
 export const USER_AGENT =
   'Mozilla/5.0 (compatible; movie-schedule/0.2; personal schedule viewer; +https://github.com/abyanardiatama/movie-schedule)';
 

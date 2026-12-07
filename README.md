@@ -9,6 +9,12 @@ Today's schedules for every cinema in Indonesia (XXI, CGV, Cinépolis, NSC, Plat
 - `.github/workflows/scrape.yml` runs it every day at about 09:07 WIB and commits the new data. A full run covers about 144 cities and 530 cinemas in roughly 10 minutes.
 - `index.html` is the viewer. Pick a city, filter by chain, format or cinema, search a movie, and switch between **Per bioskop** (by cinema) and **Per film** (by movie). Showtimes that have already passed are hidden or greyed out.
 
+## Pre-sale
+
+Movies on jadwalnonton's **Coming Soon** list that already sell tickets are collected into `data/presale/<city>.json` (the first 7 sale dates per movie, set by `PRESALE_MAX_DATES` in `scraper/config.js`). The **Pre-sale** tab on the page shows each movie with a date picker. Turning on pre-sale adds roughly 20 minutes to a full run. Set `PRESALE = false` to switch it off.
+
+Some cinemas, Cinépolis for example, put **Infinity Vision**, **Atmos** or **HF** (high frame rate) inside the format name. The page shows these as badges and lets you filter by them.
+
 ## Setup
 
 1. Turn on GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.

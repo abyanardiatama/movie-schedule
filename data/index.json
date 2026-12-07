@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T06:43:48.829Z",
+ "updatedAt": "2026-12-07T06:59:46.409Z",
  "source": "https://jadwalnonton.com",
  "cities": [
   {
@@ -288,7 +288,8 @@
    "cinemas": 12,
    "withShows": 11,
    "errors": 0,
-   "updatedAt": "2026-12-07T06:36:48.297Z"
+   "updatedAt": "2026-12-07T06:57:40.230Z",
+   "presale": 3
   },
   {
    "slug": "dumai",
@@ -368,7 +369,8 @@
    "cinemas": 76,
    "withShows": 72,
    "errors": 0,
-   "updatedAt": "2026-12-07T06:38:05.758Z"
+   "updatedAt": "2026-12-07T06:58:30.839Z",
+   "presale": 3
   },
   {
    "slug": "jambi",
