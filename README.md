@@ -1,29 +1,43 @@
 # Movie Schedule
 
-A daily scraper for Indonesian cinema schedules, plus a simple page to browse them on your phone.
+Today's schedules for every cinema in Indonesia (XXI, CGV, Cinépolis, NSC, Platinum, FLIX and smaller chains), collected daily from [jadwalnonton.com](https://jadwalnonton.com), with a phone-friendly page to browse them.
 
-- **CGV:** opens each cinema page in `scraper/config.js` and reads the schedule from the rendered page.
-- **Cinema XXI:** discovery mode for now. It saves the pages, links and JSON responses into `data/raw/xxi/` so we can find the real schedule source.
+## How it works
 
-## How it runs
+- `scraper/index.js` reads the city list, each city's cinema list, and each cinema's page for today. Every movie comes with its format (Reguler, IMAX, 4DX, ScreenX, Premiere, Gold Class…), ticket price and showtimes.
+- Results go to `data/index.json` (the city list) and `data/cities/<city>.json` (one file per city).
+- `.github/workflows/scrape.yml` runs it every day at about 09:07 WIB and commits the new data. A full run covers about 144 cities and 530 cinemas in roughly 10 minutes.
+- `index.html` is the viewer. Pick a city, filter by chain, format or cinema, search a movie, and switch between **Per bioskop** (by cinema) and **Per film** (by movie). Showtimes that have already passed are hidden or greyed out.
 
-1. A GitHub Action (`.github/workflows/scrape.yml`) runs every day at about 08:07 WIB. You can also start it by hand from **Actions → Scrape cinema schedules → Run workflow**.
-2. It writes `data/schedule.json`, and saves page text, a screenshot and every JSON response for each site into `data/raw/`.
-3. `index.html` reads `data/schedule.json`. Turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) to open it on your phone.
+## Setup
+
+1. Turn on GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.
+2. Run it once by hand: **Actions → Scrape cinema schedules → Run workflow**. Leave "cities" empty for all of Indonesia, or enter e.g. `jakarta,depok` for a quick test.
+
+## Dolby Atmos, Infinity Vision and other tags
+
+jadwalnonton does not show Dolby Atmos or Infinity Vision. Add them by hand in `data/tags.json`, using the cinema id (the `.html` file name in its jadwalnonton URL):
+
+```json
+"cinemas": {
+  "epicentrum-xxi-jakarta": ["Dolby Atmos"],
+  "cgv-grand-indonesia-jakarta-2": ["Infinity Vision"]
+}
+```
+
+The tag shows up on that cinema in the viewer after the next run.
 
 ## Run locally
 
 ```bash
 npm install
-npx playwright install chromium
-npm run scrape
+CITIES=jakarta npm run scrape   # one city
+npm run scrape                  # all cities (~10 min)
+python3 -m http.server          # then open http://localhost:8000
 ```
-
-## Adding cinemas
-
-Add entries to `CGV_CINEMAS` in `scraper/config.js`. Each cinema's id and slug come from the links on https://www.cgv.id/cinemas.
 
 ## Notes
 
-- The current CGV parser reads the page text and guesses the layout. Once `data/raw/cgv/*/responses.json` shows the real schedule API, switch to reading that JSON directly so the results are exact.
-- Keep it to one run a day and for personal use only. The sites have no public API and their terms restrict reuse of their content.
+- The data is only as good as jadwalnonton's daily update. Always check the cinema's own app before buying a ticket.
+- jadwalnonton's robots.txt allows crawlers. The scraper still keeps the load low: 2 requests at a time with a pause after each, once a day. Keep it for personal use.
+- If a run starts returning empty schedules, the site's layout probably changed. Look at a cinema page and update the selectors in `parseCinema()`.

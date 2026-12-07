@@ -1,0 +1,1158 @@
+{
+ "updatedAt": "2026-12-07T06:43:48.829Z",
+ "source": "https://jadwalnonton.com",
+ "cities": [
+  {
+   "slug": "ambon",
+   "name": "Ambon",
+   "cinemas": 2,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:13.696Z"
+  },
+  {
+   "slug": "bali",
+   "name": "Bali",
+   "cinemas": 12,
+   "withShows": 12,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:21.784Z"
+  },
+  {
+   "slug": "balikpapan",
+   "name": "Balikpapan",
+   "cinemas": 5,
+   "withShows": 5,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:26.223Z"
+  },
+  {
+   "slug": "bandung",
+   "name": "Bandung",
+   "cinemas": 20,
+   "withShows": 19,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:41.125Z"
+  },
+  {
+   "slug": "bangka",
+   "name": "Bangka",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:43.922Z"
+  },
+  {
+   "slug": "banjar",
+   "name": "Banjar",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:46.465Z"
+  },
+  {
+   "slug": "banjarbaru",
+   "name": "Banjarbaru",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:48.836Z"
+  },
+  {
+   "slug": "banjarmasin",
+   "name": "Banjarmasin",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:52.536Z"
+  },
+  {
+   "slug": "banjarnegara",
+   "name": "Banjarnegara",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:55.116Z"
+  },
+  {
+   "slug": "banyuwangi",
+   "name": "Banyuwangi",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:34:58.771Z"
+  },
+  {
+   "slug": "batam",
+   "name": "Batam",
+   "cinemas": 9,
+   "withShows": 9,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:06.153Z"
+  },
+  {
+   "slug": "batang",
+   "name": "Batang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:08.604Z"
+  },
+  {
+   "slug": "batu",
+   "name": "Batu",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:10.973Z"
+  },
+  {
+   "slug": "baturaja",
+   "name": "Baturaja",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:13.293Z"
+  },
+  {
+   "slug": "bau-bau",
+   "name": "Bau Bau",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:15.633Z"
+  },
+  {
+   "slug": "bekasi",
+   "name": "Bekasi",
+   "cinemas": 24,
+   "withShows": 23,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:33.261Z"
+  },
+  {
+   "slug": "belitung",
+   "name": "Belitung",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:35.736Z"
+  },
+  {
+   "slug": "bengkulu",
+   "name": "Bengkulu",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:38.676Z"
+  },
+  {
+   "slug": "berau",
+   "name": "Berau",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:40.993Z"
+  },
+  {
+   "slug": "binjai",
+   "name": "Binjai",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:43.253Z"
+  },
+  {
+   "slug": "blitar",
+   "name": "Blitar",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:45.528Z"
+  },
+  {
+   "slug": "blora",
+   "name": "Blora",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:35:48.526Z"
+  },
+  {
+   "slug": "bogor",
+   "name": "Bogor",
+   "cinemas": 17,
+   "withShows": 16,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:01.308Z"
+  },
+  {
+   "slug": "bojonegoro",
+   "name": "Bojonegoro",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:03.796Z"
+  },
+  {
+   "slug": "bondowoso",
+   "name": "Bondowoso",
+   "cinemas": 2,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:07.021Z"
+  },
+  {
+   "slug": "bone",
+   "name": "Bone",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:09.341Z"
+  },
+  {
+   "slug": "bontang",
+   "name": "Bontang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:11.566Z"
+  },
+  {
+   "slug": "brebes",
+   "name": "Brebes",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:15.203Z"
+  },
+  {
+   "slug": "ciamis",
+   "name": "Ciamis",
+   "cinemas": 1,
+   "withShows": 0,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:17.973Z"
+  },
+  {
+   "slug": "cianjur",
+   "name": "Cianjur",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:21.389Z"
+  },
+  {
+   "slug": "cikarang",
+   "name": "Cikarang",
+   "cinemas": 6,
+   "withShows": 6,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:26.281Z"
+  },
+  {
+   "slug": "cilacap",
+   "name": "Cilacap",
+   "cinemas": 3,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:29.719Z"
+  },
+  {
+   "slug": "cilegon",
+   "name": "Cilegon",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:33.068Z"
+  },
+  {
+   "slug": "cirebon",
+   "name": "Cirebon",
+   "cinemas": 6,
+   "withShows": 6,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:37.645Z"
+  },
+  {
+   "slug": "demak",
+   "name": "Demak",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:39.928Z"
+  },
+  {
+   "slug": "depok",
+   "name": "Depok",
+   "cinemas": 12,
+   "withShows": 11,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:48.297Z"
+  },
+  {
+   "slug": "dumai",
+   "name": "Dumai",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:50.500Z"
+  },
+  {
+   "slug": "duri",
+   "name": "Duri",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:52.680Z"
+  },
+  {
+   "slug": "garut",
+   "name": "Garut",
+   "cinemas": 3,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:56.008Z"
+  },
+  {
+   "slug": "gombong",
+   "name": "Gombong",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:36:58.223Z"
+  },
+  {
+   "slug": "gorontalo",
+   "name": "Gorontalo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:37:00.510Z"
+  },
+  {
+   "slug": "gresik",
+   "name": "Gresik",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:37:04.165Z"
+  },
+  {
+   "slug": "grobogan",
+   "name": "Grobogan",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:37:06.707Z"
+  },
+  {
+   "slug": "gunung-kidul",
+   "name": "Gunung Kidul",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:37:09.174Z"
+  },
+  {
+   "slug": "indramayu",
+   "name": "Indramayu",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:37:12.255Z"
+  },
+  {
+   "slug": "jakarta",
+   "name": "Jakarta",
+   "cinemas": 76,
+   "withShows": 72,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:05.758Z"
+  },
+  {
+   "slug": "jambi",
+   "name": "Jambi",
+   "cinemas": 4,
+   "withShows": 4,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:09.254Z"
+  },
+  {
+   "slug": "jayapura",
+   "name": "Jayapura",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:11.548Z"
+  },
+  {
+   "slug": "jember",
+   "name": "Jember",
+   "cinemas": 5,
+   "withShows": 4,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:16.040Z"
+  },
+  {
+   "slug": "jepara",
+   "name": "Jepara",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:18.281Z"
+  },
+  {
+   "slug": "jombang",
+   "name": "Jombang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:20.593Z"
+  },
+  {
+   "slug": "kampar",
+   "name": "Kampar",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:22.918Z"
+  },
+  {
+   "slug": "karawang",
+   "name": "Karawang",
+   "cinemas": 5,
+   "withShows": 5,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:27.434Z"
+  },
+  {
+   "slug": "kebumen",
+   "name": "Kebumen",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:29.775Z"
+  },
+  {
+   "slug": "kediri",
+   "name": "Kediri",
+   "cinemas": 4,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:33.348Z"
+  },
+  {
+   "slug": "kendal",
+   "name": "Kendal",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:35.682Z"
+  },
+  {
+   "slug": "kendari",
+   "name": "Kendari",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:39.064Z"
+  },
+  {
+   "slug": "ketapang",
+   "name": "Ketapang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:41.303Z"
+  },
+  {
+   "slug": "kisaran",
+   "name": "Kisaran",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:43.642Z"
+  },
+  {
+   "slug": "klaten",
+   "name": "Klaten",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:46.648Z"
+  },
+  {
+   "slug": "kolaka",
+   "name": "Kolaka",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:48.829Z"
+  },
+  {
+   "slug": "kotabaru",
+   "name": "Kotabaru",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:51.164Z"
+  },
+  {
+   "slug": "kotawaringin-barat",
+   "name": "Kotawaringin Barat",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:53.458Z"
+  },
+  {
+   "slug": "kuala-kapuas",
+   "name": "Kuala Kapuas",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:55.709Z"
+  },
+  {
+   "slug": "kudus",
+   "name": "Kudus",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:38:57.940Z"
+  },
+  {
+   "slug": "kulon-progo",
+   "name": "Kulon Progo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:02.579Z"
+  },
+  {
+   "slug": "kupang",
+   "name": "Kupang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:06.922Z"
+  },
+  {
+   "slug": "labuan-bajo",
+   "name": "Labuan Bajo",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:09.334Z"
+  },
+  {
+   "slug": "lahat",
+   "name": "Lahat",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:11.836Z"
+  },
+  {
+   "slug": "lamongan",
+   "name": "Lamongan",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:14.268Z"
+  },
+  {
+   "slug": "lampung",
+   "name": "Lampung",
+   "cinemas": 9,
+   "withShows": 9,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:21.184Z"
+  },
+  {
+   "slug": "lebak",
+   "name": "Lebak",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:23.683Z"
+  },
+  {
+   "slug": "lombok",
+   "name": "Lombok",
+   "cinemas": 4,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:28.179Z"
+  },
+  {
+   "slug": "lubuk-linggau",
+   "name": "Lubuk Linggau",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:30.455Z"
+  },
+  {
+   "slug": "lumajang",
+   "name": "Lumajang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:32.849Z"
+  },
+  {
+   "slug": "madiun",
+   "name": "Madiun",
+   "cinemas": 3,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:36.382Z"
+  },
+  {
+   "slug": "magelang",
+   "name": "Magelang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:38.817Z"
+  },
+  {
+   "slug": "makassar",
+   "name": "Makassar",
+   "cinemas": 8,
+   "withShows": 8,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:44.861Z"
+  },
+  {
+   "slug": "malang",
+   "name": "Malang",
+   "cinemas": 9,
+   "withShows": 9,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:51.506Z"
+  },
+  {
+   "slug": "mamuju",
+   "name": "Mamuju",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:54.082Z"
+  },
+  {
+   "slug": "manado",
+   "name": "Manado",
+   "cinemas": 5,
+   "withShows": 5,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:39:58.654Z"
+  },
+  {
+   "slug": "manokwari",
+   "name": "Manokwari",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:01.094Z"
+  },
+  {
+   "slug": "maros",
+   "name": "Maros",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:03.534Z"
+  },
+  {
+   "slug": "medan",
+   "name": "Medan",
+   "cinemas": 14,
+   "withShows": 13,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:15.446Z"
+  },
+  {
+   "slug": "mojokerto",
+   "name": "Mojokerto",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:17.728Z"
+  },
+  {
+   "slug": "nganjuk",
+   "name": "Nganjuk",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:20.726Z"
+  },
+  {
+   "slug": "ngawi",
+   "name": "Ngawi",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:23.123Z"
+  },
+  {
+   "slug": "padang",
+   "name": "Padang",
+   "cinemas": 4,
+   "withShows": 4,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:27.258Z"
+  },
+  {
+   "slug": "palangkaraya",
+   "name": "Palangkaraya",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:29.718Z"
+  },
+  {
+   "slug": "palembang",
+   "name": "Palembang",
+   "cinemas": 8,
+   "withShows": 7,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:35.515Z"
+  },
+  {
+   "slug": "palopo",
+   "name": "Palopo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:37.752Z"
+  },
+  {
+   "slug": "pamekasan",
+   "name": "Pamekasan",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:40.070Z"
+  },
+  {
+   "slug": "pangkal-pinang",
+   "name": "Pangkal Pinang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:43.086Z"
+  },
+  {
+   "slug": "parepare",
+   "name": "Parepare",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:45.312Z"
+  },
+  {
+   "slug": "pasuruan",
+   "name": "Pasuruan",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:49.194Z"
+  },
+  {
+   "slug": "pati",
+   "name": "Pati",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:51.537Z"
+  },
+  {
+   "slug": "pekalongan",
+   "name": "Pekalongan",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:40:54.773Z"
+  },
+  {
+   "slug": "pekanbaru",
+   "name": "Pekanbaru",
+   "cinemas": 10,
+   "withShows": 9,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:02.431Z"
+  },
+  {
+   "slug": "pemalang",
+   "name": "Pemalang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:05.381Z"
+  },
+  {
+   "slug": "pematang-siantar",
+   "name": "Pematang Siantar",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:08.054Z"
+  },
+  {
+   "slug": "ponorogo",
+   "name": "Ponorogo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:10.268Z"
+  },
+  {
+   "slug": "pontianak",
+   "name": "Pontianak",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:13.267Z"
+  },
+  {
+   "slug": "poso",
+   "name": "Poso",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:15.565Z"
+  },
+  {
+   "slug": "prabumulih",
+   "name": "Prabumulih",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:17.868Z"
+  },
+  {
+   "slug": "probolinggo",
+   "name": "Probolinggo",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:20.838Z"
+  },
+  {
+   "slug": "purbalingga",
+   "name": "Purbalingga",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:23.052Z"
+  },
+  {
+   "slug": "purwakarta",
+   "name": "Purwakarta",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:25.429Z"
+  },
+  {
+   "slug": "purwokerto",
+   "name": "Purwokerto",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:28.621Z"
+  },
+  {
+   "slug": "purworejo",
+   "name": "Purworejo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:31.037Z"
+  },
+  {
+   "slug": "rantau-prapat",
+   "name": "Rantau Prapat",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:33.645Z"
+  },
+  {
+   "slug": "rembang",
+   "name": "Rembang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:36.017Z"
+  },
+  {
+   "slug": "salatiga",
+   "name": "Salatiga",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:39.239Z"
+  },
+  {
+   "slug": "samarinda",
+   "name": "Samarinda",
+   "cinemas": 5,
+   "withShows": 5,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:44.219Z"
+  },
+  {
+   "slug": "sampit",
+   "name": "Sampit",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:46.409Z"
+  },
+  {
+   "slug": "semarang",
+   "name": "Semarang",
+   "cinemas": 13,
+   "withShows": 12,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:56.283Z"
+  },
+  {
+   "slug": "serang",
+   "name": "Serang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:41:58.515Z"
+  },
+  {
+   "slug": "sidoarjo",
+   "name": "Sidoarjo",
+   "cinemas": 4,
+   "withShows": 4,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:02.294Z"
+  },
+  {
+   "slug": "singkawang",
+   "name": "Singkawang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:04.606Z"
+  },
+  {
+   "slug": "situbondo",
+   "name": "Situbondo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:06.836Z"
+  },
+  {
+   "slug": "solo",
+   "name": "Solo",
+   "cinemas": 7,
+   "withShows": 7,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:12.236Z"
+  },
+  {
+   "slug": "sorong",
+   "name": "Sorong",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:15.665Z"
+  },
+  {
+   "slug": "sragen",
+   "name": "Sragen",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:17.990Z"
+  },
+  {
+   "slug": "subang",
+   "name": "Subang",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:20.997Z"
+  },
+  {
+   "slug": "sukabumi",
+   "name": "Sukabumi",
+   "cinemas": 3,
+   "withShows": 3,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:24.426Z"
+  },
+  {
+   "slug": "sumedang",
+   "name": "Sumedang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:26.609Z"
+  },
+  {
+   "slug": "sumenep",
+   "name": "Sumenep",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:28.793Z"
+  },
+  {
+   "slug": "surabaya",
+   "name": "Surabaya",
+   "cinemas": 21,
+   "withShows": 21,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:43.154Z"
+  },
+  {
+   "slug": "tabalong",
+   "name": "Tabalong",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:42:45.405Z"
+  },
+  {
+   "slug": "tangerang",
+   "name": "Tangerang",
+   "cinemas": 30,
+   "withShows": 30,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:07.995Z"
+  },
+  {
+   "slug": "tanjung-pinang",
+   "name": "Tanjung Pinang",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:10.223Z"
+  },
+  {
+   "slug": "tapanuli",
+   "name": "Tapanuli",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:12.471Z"
+  },
+  {
+   "slug": "tarakan",
+   "name": "Tarakan",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:14.727Z"
+  },
+  {
+   "slug": "tasikmalaya",
+   "name": "Tasikmalaya",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:17.670Z"
+  },
+  {
+   "slug": "tegal",
+   "name": "Tegal",
+   "cinemas": 4,
+   "withShows": 4,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:21.187Z"
+  },
+  {
+   "slug": "temanggung",
+   "name": "Temanggung",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:23.583Z"
+  },
+  {
+   "slug": "ternate",
+   "name": "Ternate",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:25.769Z"
+  },
+  {
+   "slug": "mimika",
+   "name": "Timika",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:28.066Z"
+  },
+  {
+   "slug": "trenggalek",
+   "name": "Trenggalek",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:30.337Z"
+  },
+  {
+   "slug": "tuban",
+   "name": "Tuban",
+   "cinemas": 2,
+   "withShows": 2,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:33.421Z"
+  },
+  {
+   "slug": "tulungagung",
+   "name": "Tulungagung",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:35.719Z"
+  },
+  {
+   "slug": "ungaran",
+   "name": "Ungaran",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:37.990Z"
+  },
+  {
+   "slug": "wajo",
+   "name": "Wajo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:40.310Z"
+  },
+  {
+   "slug": "wonosobo",
+   "name": "Wonosobo",
+   "cinemas": 1,
+   "withShows": 1,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:42.493Z"
+  },
+  {
+   "slug": "yogyakarta",
+   "name": "Yogyakarta",
+   "cinemas": 8,
+   "withShows": 8,
+   "errors": 0,
+   "updatedAt": "2026-12-07T06:43:48.816Z"
+  }
+ ]
+}

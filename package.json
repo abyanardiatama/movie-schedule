@@ -1,13 +1,13 @@
 {
   "name": "movie-schedule",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Daily scraper for Indonesian cinema schedules (CGV, Cinema XXI) with a simple viewer page.",
+  "description": "Daily scraper for Indonesian cinema schedules from all chains (XXI, CGV, Cinepolis, FLIX, Platinum, NSC...) via jadwalnonton.com, with a simple viewer page.",
   "scripts": {
     "scrape": "node scraper/index.js"
   },
   "dependencies": {
-    "playwright": "^1.49.0"
+    "cheerio": "^1.2.0"
   }
 }

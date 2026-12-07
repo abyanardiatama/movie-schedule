@@ -5,26 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jadwal Bioskop</title>
 <style>
-  :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#e9ebf0; --muted:#8b92a1; --accent:#f5c518; --past:#4a4f5a; }
+  :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#e9ebf0; --muted:#8b92a1; --accent:#f5c518; --past:#4a4f5a; --tag:#2b3a55; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
-  header { position:sticky; top:0; background:var(--bg); padding:16px 16px 10px; border-bottom:1px solid var(--line); z-index:1; }
-  h1 { margin:0 0 4px; font-size:20px; }
+  header { position:sticky; top:0; background:var(--bg); padding:14px 14px 10px; border-bottom:1px solid var(--line); z-index:2; }
+  h1 { margin:0 0 2px; font-size:19px; }
   .meta { color:var(--muted); font-size:12px; margin-bottom:10px; }
-  .filters { display:flex; gap:8px; flex-wrap:wrap; }
-  select, input { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; flex:1; min-width:130px; }
-  main { padding:12px 16px 40px; max-width:760px; margin:0 auto; }
-  .cinema { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
-  .cinema h2 { margin:0; font-size:16px; }
-  .cinema .sub { color:var(--muted); font-size:12px; margin:2px 0 8px; }
-  .movie { border-top:1px solid var(--line); padding:10px 0 4px; }
-  .movie h3 { margin:0 0 6px; font-size:15px; }
-  .fmt { color:var(--muted); font-size:11px; letter-spacing:.04em; text-transform:uppercase; margin:6px 0 4px; }
+  .filters { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .filters .wide { grid-column: 1 / -1; }
+  select, input { width:100%; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; }
+  .modes { display:flex; gap:6px; margin-top:8px; align-items:center; flex-wrap:wrap; }
+  .modes button { background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; }
+  .modes button.on { color:#111; background:var(--accent); border-color:var(--accent); }
+  .modes label { color:var(--muted); font-size:13px; margin-left:auto; display:flex; gap:6px; align-items:center; }
+  main { padding:12px 14px 40px; max-width:780px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0; font-size:16px; }
+  .sub { color:var(--muted); font-size:12px; margin:3px 0 6px; }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; margin:4px 0 6px; }
+  .tag { background:var(--tag); color:#bcd0f5; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .row { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .row h3 { margin:0; font-size:15px; }
+  .row .sub { margin:2px 0 4px; }
+  .fmt { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; letter-spacing:.03em; text-transform:uppercase; margin:8px 0 4px; }
   .times { display:flex; gap:6px; flex-wrap:wrap; }
   .t { border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:4px 8px; font-size:13px; font-variant-numeric:tabular-nums; }
   .t.past { border-color:var(--past); color:var(--past); }
-  .empty, .err { color:var(--muted); font-size:13px; padding:6px 0; }
-  .err { color:#e07a5f; }
+  .empty { color:var(--muted); font-size:13px; padding:10px 0; }
+  .more { width:100%; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:12px; font-size:14px; }
+  footer { color:var(--muted); font-size:11px; text-align:center; padding:0 14px 30px; }
+  footer a { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -32,80 +42,176 @@
   <h1>Jadwal Bioskop</h1>
   <div class="meta" id="meta">Memuat…</div>
   <div class="filters">
-    <select id="city"><option value="">Semua kota</option></select>
-    <select id="cinema"><option value="">Semua bioskop</option></select>
-    <input id="q" type="search" placeholder="Cari film…">
+    <select id="city" aria-label="Kota"></select>
+    <select id="chain" aria-label="Jaringan"><option value="">Semua jaringan</option></select>
+    <select id="kind" aria-label="Format"><option value="">Semua format</option></select>
+    <select id="cinema" aria-label="Bioskop"><option value="">Semua bioskop</option></select>
+    <input id="q" class="wide" type="search" placeholder="Cari film…">
+  </div>
+  <div class="modes">
+    <button id="m-cinema" class="on">Per bioskop</button>
+    <button id="m-movie">Per film</button>
+    <label><input type="checkbox" id="hidePast" checked style="width:auto"> Sembunyikan jam lewat</label>
   </div>
 </header>
 <main id="list"></main>
+<footer>Data dari <a href="https://jadwalnonton.com" rel="noopener">jadwalnonton.com</a>, diperbarui sekali sehari. Cek ulang di aplikasi bioskop sebelum beli tiket.</footer>
 
 <script>
+const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-let data = null;
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+// Group the many raw format names into a few filterable kinds.
+function kindOf(format) {
+  const f = format.toUpperCase();
+  if (f.includes('IMAX')) return 'IMAX';
+  if (f.includes('4DX')) return '4DX';
+  if (f.includes('SCREENX')) return 'ScreenX';
+  if (f.includes('STARIUM') || f.includes('MACRO XE') || f.includes('SPHEREX')) return 'Layar besar';
+  if (/PREMIERE|GOLD|VELVET|SATIN|LUXE|VIP|PLATINUM|SWEETBOX|SUITE|PRIVATE/.test(f)) return 'Premium';
+  if (f.includes('3D')) return '3D';
+  return 'Reguler';
+}
+
+let index = null, city = null, mode = 'cinema', limit = 30;
 
 function nowMinutes() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-  return Number(p.find(x => x.type === 'hour').value) * 60 + Number(p.find(x => x.type === 'minute').value);
+  return Number(p.find(x => x.type === 'hour').value) % 24 * 60 + Number(p.find(x => x.type === 'minute').value);
+}
+const todayJkt = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+const toMin = (t) => { const [h, m] = t.replace('.', ':').split(':').map(Number); return h * 60 + m; };
+
+function fillSelect(sel, values, allLabel) {
+  const keep = sel.value;
+  sel.replaceChildren(new Option(allLabel, ''));
+  [...new Set(values)].sort((a, b) => a.localeCompare(b)).forEach(v => sel.add(new Option(v, v)));
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
 }
 
-function fillSelect(sel, values) {
-  const keep = sel.value;
-  sel.length = 1;
-  [...new Set(values)].sort().forEach(v => sel.add(new Option(v, v)));
-  sel.value = values.includes(keep) ? keep : '';
+// Returns filtered, normalized rows: {cinema, movie, shows:[{format, kind, price, times}]}
+function rows() {
+  const chain = $('chain').value, kind = $('kind').value, cin = $('cinema').value;
+  const q = $('q').value.trim().toLowerCase();
+  const hidePast = $('hidePast').checked && city.isToday;
+  const now = nowMinutes();
+  const out = [];
+  for (const c of city.cinemas) {
+    if (chain && c.chain !== chain) continue;
+    if (cin && c.id !== cin) continue;
+    for (const m of c.movies || []) {
+      if (q && !m.title.toLowerCase().includes(q)) continue;
+      const shows = m.shows
+        .map(s => ({ ...s, kind: kindOf(s.format), times: hidePast ? s.times.filter(t => toMin(t) >= now - 5) : s.times }))
+        .filter(s => (!kind || s.kind === kind) && s.times.length);
+      if (shows.length) out.push({ cinema: c, movie: m, shows });
+    }
+  }
+  return out;
+}
+
+function showBlock(parent, s, now) {
+  const head = el('div', 'fmt');
+  head.append(el('span', null, s.format), el('span', null, s.price || ''));
+  const times = el('div', 'times');
+  s.times.forEach(t => times.append(el('span', 't' + (city.isToday && toMin(t) < now ? ' past' : ''), t)));
+  parent.append(head, times);
+}
+
+function tagList(c) {
+  const box = el('div', 'tags');
+  (c.tags || []).forEach(t => box.append(el('span', 'tag', t)));
+  return box;
 }
 
 function render() {
-  const city = document.getElementById('city').value;
-  const cin = document.getElementById('cinema').value;
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const list = document.getElementById('list');
+  const list = $('list');
   list.replaceChildren();
   const now = nowMinutes();
-  const isToday = data.date === new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+  const data = rows();
+  const groups = new Map();
+  for (const r of data) {
+    const key = mode === 'cinema' ? r.cinema.id : r.movie.title.toUpperCase();
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  }
+  const entries = [...groups.values()];
+  if (mode === 'movie') entries.sort((a, b) => b.length - a.length);
 
-  const cinemas = data.cinemas.filter(c => (!city || c.city === city) && (!cin || c.name === cin));
-  fillSelect(document.getElementById('cinema'), data.cinemas.filter(c => !city || c.city === city).map(c => c.name));
-
-  let shown = 0;
-  for (const c of cinemas) {
-    const movies = (c.movies || []).filter(m => !q || m.title.toLowerCase().includes(q));
-    if (q && !movies.length) continue;
-    const card = el('section', 'cinema');
-    card.append(el('h2', null, c.name), el('div', 'sub', `${c.chain} · ${c.city}`));
-    if (c.error) card.append(el('div', 'err', 'Gagal mengambil jadwal: ' + c.error));
-    else if (!movies.length) card.append(el('div', 'empty', 'Belum ada jadwal terbaca.'));
-    for (const m of movies) {
-      const mv = el('div', 'movie');
-      mv.append(el('h3', null, m.title));
-      for (const [fmt, times] of Object.entries(m.shows)) {
-        mv.append(el('div', 'fmt', fmt));
-        const row = el('div', 'times');
-        times.forEach(t => {
-          const [h, mm] = t.split(':').map(Number);
-          row.append(el('span', 't' + (isToday && h * 60 + mm < now ? ' past' : ''), t));
-        });
-        mv.append(row);
+  for (const g of entries.slice(0, limit)) {
+    const card = el('section', 'card');
+    if (mode === 'cinema') {
+      const c = g[0].cinema;
+      card.append(el('h2', null, c.name), el('div', 'sub', `${c.chain}${c.address ? ' · ' + c.address : ''}`));
+      if (c.tags?.length) card.append(tagList(c));
+      for (const r of g) {
+        const row = el('div', 'row');
+        row.append(el('h3', null, r.movie.title), el('div', 'sub', [r.movie.rating, r.movie.info].filter(Boolean).join(' · ')));
+        r.shows.forEach(s => showBlock(row, s, now));
+        card.append(row);
       }
-      card.append(mv);
+    } else {
+      const m = g[0].movie;
+      card.append(el('h2', null, m.title), el('div', 'sub', [m.rating, m.info, `${g.length} bioskop`].filter(Boolean).join(' · ')));
+      for (const r of g) {
+        const row = el('div', 'row');
+        row.append(el('h3', null, r.cinema.name), el('div', 'sub', r.cinema.chain));
+        if (r.cinema.tags?.length) row.append(tagList(r.cinema));
+        r.shows.forEach(s => showBlock(row, s, now));
+        card.append(row);
+      }
     }
     list.append(card);
-    shown++;
   }
-  if (!shown) list.append(el('div', 'empty', 'Tidak ada hasil.'));
+  if (!entries.length) list.append(el('div', 'empty', 'Tidak ada jadwal yang cocok.'));
+  if (entries.length > limit) {
+    const more = el('button', 'more', `Tampilkan lebih banyak (${entries.length - limit} lagi)`);
+    more.onclick = () => { limit += 30; render(); };
+    list.append(more);
+  }
 }
 
-fetch('data/schedule.json', { cache: 'no-store' })
+async function loadCity(slug) {
+  $('meta').textContent = 'Memuat…';
+  const res = await fetch(`data/cities/${slug}.json`, { cache: 'no-store' });
+  city = await res.json();
+  city.isToday = city.updatedAt && new Date(city.updatedAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }) === todayJkt();
+  store.set('city', slug);
+  const upd = new Date(city.updatedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
+  const date = city.cinemas.find(c => c.date)?.date || '';
+  $('meta').textContent = `${date || 'Jadwal'} · diperbarui ${upd} WIB${city.isToday ? '' : ' · data bukan hari ini'}`;
+  fillSelect($('chain'), city.cinemas.map(c => c.chain), 'Semua jaringan');
+  fillSelect($('kind'), city.cinemas.flatMap(c => (c.movies || []).flatMap(m => m.shows.map(s => kindOf(s.format)))), 'Semua format');
+  const cinSel = $('cinema');
+  cinSel.replaceChildren(new Option('Semua bioskop', ''));
+  [...city.cinemas].sort((a, b) => a.name.localeCompare(b.name)).forEach(c => cinSel.add(new Option(c.name, c.id)));
+  limit = 30;
+  render();
+}
+
+function setMode(m) {
+  mode = m; limit = 30;
+  $('m-cinema').classList.toggle('on', m === 'cinema');
+  $('m-movie').classList.toggle('on', m === 'movie');
+  render();
+}
+
+fetch('data/index.json', { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
-    data = d;
-    const upd = new Date(d.updatedAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
-    document.getElementById('meta').textContent = `Jadwal ${d.date} · diperbarui ${upd} WIB`;
-    fillSelect(document.getElementById('city'), d.cinemas.map(c => c.city));
-    ['city', 'cinema', 'q'].forEach(id => document.getElementById(id).addEventListener('input', render));
-    render();
+    index = d;
+    const sel = $('city');
+    d.cities.forEach(c => sel.add(new Option(`${c.name} (${c.cinemas})`, c.slug)));
+    const saved = store.get('city');
+    sel.value = d.cities.some(c => c.slug === saved) ? saved : (d.cities.find(c => c.slug === 'jakarta') || d.cities[0]).slug;
+    sel.onchange = () => loadCity(sel.value);
+    ['chain', 'kind', 'cinema', 'q', 'hidePast'].forEach(id => $(id).addEventListener('input', () => { limit = 30; render(); }));
+    $('m-cinema').onclick = () => setMode('cinema');
+    $('m-movie').onclick = () => setMode('movie');
+    return loadCity(sel.value);
   })
-  .catch(() => { document.getElementById('meta').textContent = 'Belum ada data. Jalankan workflow "Scrape cinema schedules" dulu.'; });
+  .catch(() => { $('meta').textContent = 'Belum ada data. Jalankan workflow "Scrape cinema schedules" dulu.'; });
 </script>
 </body>
 </html>

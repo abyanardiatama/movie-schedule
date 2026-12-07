@@ -2,29 +2,39 @@ name: Scrape cinema schedules
 
 on:
   schedule:
-    - cron: '7 1 * * *'   # daily ~08:07 WIB (01:07 UTC)
-  workflow_dispatch:       # lets you run it manually from the Actions tab
+    - cron: '7 2 * * *'    # daily ~09:07 WIB (02:07 UTC)
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: 'Optional: comma-separated city slugs (e.g. jakarta,bekasi). Empty = all cities.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Install dependencies
-        run: |
-          npm install
-          npx playwright install --with-deps chromium
+        run: npm ci
 
       - name: Run scraper
+        env:
+          CITIES: ${{ github.event.inputs.cities }}
         run: npm run scrape
 
       - name: Commit new data
@@ -32,5 +42,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Update schedules $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Update schedules $(TZ=Asia/Jakarta date +%F)"
+          git pull --rebase
           git push

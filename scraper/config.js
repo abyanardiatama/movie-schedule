@@ -1,19 +1,28 @@
-// Cinemas to scrape. Start small: add more once the output looks right.
-// CGV ids come from https://www.cgv.id/cinemas (link pattern /schedule/cinema/{id}?name={slug}).
-export const CGV_CINEMAS = [
-  { id: '002', slug: 'grand-indonesia', name: 'CGV Grand Indonesia', city: 'Jakarta' },
-  { id: '006', slug: 'central-park', name: 'CGV Central Park', city: 'Jakarta' },
-  { id: '020', slug: 'slipi-jaya', name: 'CGV Slipi Jaya', city: 'Jakarta' },
-];
+// Source: jadwalnonton.com, which collects daily schedules from every chain.
+// Its robots.txt allows all crawlers; we still keep the load low.
+export const BASE = 'https://jadwalnonton.com';
 
-// Cinema XXI: schedule URLs are not known yet. The first run opens these pages in
-// discovery mode and saves every JSON response + link it sees into data/raw/xxi/,
-// so we can find the real schedule endpoint and then add proper entries here.
-export const XXI_DISCOVERY_URLS = [
-  'https://21cineplex.com/',
-  'https://21cineplex.com/theaters',
-];
+// Which cities to scrape, as jadwalnonton slugs (the part after /bioskop/di-).
+// Empty array = every city in Indonesia.
+// You can also override this for one run: CITIES=jakarta,bekasi npm run scrape
+export const CITIES = [];
 
-// Polite scraping: wait between pages, one run per day.
-export const DELAY_MS = 3000;
-export const PAGE_TIMEOUT_MS = 45000;
+// Politeness: at most this many requests at once, with a pause after each.
+export const CONCURRENCY = 2;
+export const DELAY_MS = 800;
+export const RETRIES = 2;
+
+export const USER_AGENT =
+  'Mozilla/5.0 (compatible; movie-schedule/0.2; personal schedule viewer; +https://github.com/abyanardiatama/movie-schedule)';
+
+// Chain icon class on jadwalnonton -> display name.
+export const CHAINS = {
+  xxi: 'XXI',
+  cgv: 'CGV',
+  cinemaxx: 'Cinépolis',
+  cinepolis: 'Cinépolis',
+  flix: 'FLIX',
+  platinum: 'Platinum',
+  nsc: 'NSC',
+  none: 'Lainnya',
+};

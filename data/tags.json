@@ -1,0 +1,6 @@
+{
+  "_note": "Hand-kept tags for features jadwalnonton does not show, like Dolby Atmos or Infinity Vision. Key = cinema id (the .html file name from its jadwalnonton URL). Add entries as you confirm them.",
+  "cinemas": {
+    "epicentrum-xxi-jakarta": ["Dolby Atmos"]
+  }
+}
