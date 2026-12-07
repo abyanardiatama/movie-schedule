@@ -1,0 +1,13 @@
+{
+  "name": "movie-schedule",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily scraper for Indonesian cinema schedules (CGV, Cinema XXI) with a simple viewer page.",
+  "scripts": {
+    "scrape": "node scraper/index.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
