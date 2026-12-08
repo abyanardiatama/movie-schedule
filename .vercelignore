@@ -1,0 +1,8 @@
+# Only the static site goes to Vercel: index.html, app.js and data/.
+.github
+scraper
+node_modules
+package.json
+package-lock.json
+README.md
+.gitignore
